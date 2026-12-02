@@ -75,14 +75,30 @@ Projects at risk:
 - Docs assistant (`docs-assistant`) — breaks in 156 days
 ```
 
-**Event types:**
+When the daily job is not a dry run, that same event is opened as a GitHub Issue:
 
-- `new_deprecation`;
-- `window_entered`: once per window (60/30/14/7 days by default);
-- `shutdown_date_changed`;
-- `overdue`: the shutdown date has passed;
-- `watched_item_missing`: only raised from a healthy official catalog;
-- `source_health_warning`.
+**Title:**
+
+```
+[deprecation-watch] Google Gemini `gemini-3.1-flash-lite` shuts down in 156 days
+```
+
+**Labels:** `deprecation-watch` · `provider:google` · `severity:info` · `project:billing-api` · `project:docs-assistant`
+
+| Project | Owner | Days left | Replacement | Official source |
+|---|---|---|---|---|
+| Billing API (`billing-api`) | platform-team | 156 | `gemini-3.5-flash-lite` | https://aistudio.google.com/docs/deprecations.md |
+| Docs assistant (`docs-assistant`) | — | 156 | `gemini-3.5-flash-lite` | https://aistudio.google.com/docs/deprecations.md |
+
+_Opened by deprecation-watch (deterministic, no LLM)._
+
+The title, labels, project table and footer line follow the real Issue notifier. `severity:info`
+is correct here: 156 days is still outside the 30-day warning window. The hidden HTML markers used
+for dedupe are omitted from this preview.
+
+**Event types:** `new_deprecation` · `window_entered` (once per window: 60/30/14/7 days by default)
+· `shutdown_date_changed` · `overdue` (the shutdown date has passed) · `watched_item_missing` (only
+from a healthy official catalog) · `source_health_warning`.
 
 If a model is used by two projects, you get **one** alert that lists both. Projects that don't use
 the item are never mentioned.
@@ -93,7 +109,7 @@ the item are never mentioned.
 |---|---|
 | critical | overdue, 7 days or less, or item missing |
 | warning | 30 days or less |
-| info | 60-day window, or deprecated with no date yet |
+| info | 60-day window, a newer deprecation, or deprecated with no date yet |
 
 **CLI exit codes:**
 
@@ -107,7 +123,9 @@ the item are never mentioned.
 
 ## How it's organized
 
-The daily path is a short pipeline: official pages are parsed, findings are matched to your `projects.yaml`, already-seen alerts are skipped, and one GitHub Issue is opened (an optional webhook can fire too).
+The daily path is a short pipeline: official pages are parsed, findings are matched to your
+`projects.yaml`, already-seen alerts are skipped, and one GitHub Issue is opened (an optional
+webhook can fire too).
 
 ```mermaid
 flowchart LR
@@ -128,6 +146,7 @@ src/deprecation_watch/
   state.py     state/seen.json (what was already alerted)
 tests/         offline suite: fixtures + mocked HTTP, no real network
 docs/SOURCES.md   exact official URLs and known limitations
+docs/self-host.md   cron and systemd, if you run it on your own server
 .github/workflows/deprecation-watch.yml   the daily job
 .github/workflows/tests.yml               pytest on every push and PR (Python 3.11 and 3.12)
 projects.example.yaml   copy it to projects.yaml
@@ -170,18 +189,19 @@ See [`.env.example`](.env.example) for local runs.
 
 ---
 
-## Run locally or on a server (EC2, VPS)
+## Run locally
 
 The default path for the community is GitHub Actions, which needs no server. To run it on your
-own machine or server instead (Python 3.11+):
+own machine (Python 3.11+):
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # on Windows: .venv\Scripts\activate
-pip install -e .
+pip install -e ".[dev]"
 cp projects.example.yaml projects.yaml
 deprecation-watch validate --config projects.yaml
 deprecation-watch check --config projects.yaml --dry-run
+pytest -q
 ```
 
 **Other commands:**
@@ -193,30 +213,7 @@ deprecation-watch check --as-of 2026-12-01 --format json --dry-run
 
 `--dry-run` only prints the report. It opens no issue, calls no webhook and writes no state.
 
-**cron** (every day at 11:00):
-
-```cron
-0 11 * * * cd /opt/deprecation-watch && .venv/bin/deprecation-watch check --config projects.yaml >> watch.log 2>&1
-```
-
-**systemd timer:**
-
-```ini
-# /etc/systemd/system/deprecation-watch.service
-[Service]
-Type=oneshot
-WorkingDirectory=/opt/deprecation-watch
-EnvironmentFile=-/opt/deprecation-watch/.env
-ExecStart=/opt/deprecation-watch/.venv/bin/deprecation-watch check --config projects.yaml
-SuccessExitStatus=10
-
-# /etc/systemd/system/deprecation-watch.timer
-[Timer]
-OnCalendar=*-*-* 11:00:00
-Persistent=true
-[Install]
-WantedBy=timers.target
-```
+To run it every day on a server (cron or systemd), see [docs/self-host.md](docs/self-host.md).
 
 ---
 
@@ -226,7 +223,7 @@ A new provider is one file, one registry line, one offline fixture and one test.
 change. See [CONTRIBUTING.md](CONTRIBUTING.md). Please never add a source you have not verified.
 
 House rules: no secrets, no personal data, no local paths, and the test suite stays 100% offline
-(`pytest`).
+(`pytest`). GitHub Actions runs the same suite on Python 3.11 and 3.12.
 
 ---
 

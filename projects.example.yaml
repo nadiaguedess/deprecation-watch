@@ -1,5 +1,8 @@
-# Example projects map. Copy it to projects.yaml and list what YOUR projects call.
-# projects.yaml is git-ignored here; in your own fork you may commit it so GitHub Actions uses it.
+# Fictional example map. Copy this file to projects.yaml and list what YOUR projects call.
+# The ids below (billing-api, support-bot, docs-assistant) are samples only.
+# projects.yaml is git-ignored in this repository, so a real map never lands here.
+# In your own fork, run: git add -f projects.yaml
+# so GitHub Actions can use it. If the file is missing, the workflow falls back to this example.
 window_days: [60, 30, 14, 7]
 timezone: UTC   # only for the alert text; day counting uses --as-of / today in UTC
 
