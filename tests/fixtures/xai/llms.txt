@@ -1,0 +1,13 @@
+# xAI Docs
+
+> Test fixture for deprecation-watch: shortened, illustrative llms.txt index.
+
+## Developers
+
+- [Release notes](https://docs.grok.com/developers/release-notes.md): What changed in the API.
+- [Models](https://docs.grok.com/developers/models.md): Available models and pricing.
+
+## Migration guides
+
+- [May 15 retirement](https://docs.grok.com/developers/migration/may-15-retirement.md): Retired models and where requests go.
+- [Imagine image quality (Nov 2)](https://docs.grok.com/developers/migration/imagine-image-quality-nov-2.md): Image model update.

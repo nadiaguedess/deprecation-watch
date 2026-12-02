@@ -1,0 +1,37 @@
+# Example projects map. Copy it to projects.yaml and list what YOUR projects call.
+# projects.yaml is git-ignored here; in your own fork you may commit it so GitHub Actions uses it.
+window_days: [60, 30, 14, 7]
+timezone: UTC   # only for the alert text; day counting uses --as-of / today in UTC
+
+alerts:
+  github_issue: true
+  webhook: false   # set true AND define WEBHOOK_URL or TELEGRAM_* secrets to enable
+
+projects:
+  - id: billing-api
+    name: Billing API
+    owner: platform-team          # optional
+    providers:
+      openai:
+        models: [gpt-4.1-mini, gpt-image-1]
+        endpoints: [/v1/responses]
+      anthropic:
+        models: [claude-sonnet-4-6]
+      google:
+        models: [gemini-3.1-flash-lite]
+      xai:
+        models: [grok-4.7]
+
+  - id: support-bot
+    name: Support bot
+    providers:
+      anthropic:
+        models: [claude-haiku-4-5-20251001]
+
+  - id: docs-assistant
+    name: Docs assistant
+    providers:
+      openai:
+        models: [gpt-4.1-mini]
+      google:
+        models: [gemini-3.1-flash-lite]

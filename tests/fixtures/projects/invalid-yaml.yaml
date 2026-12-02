@@ -1,0 +1,4 @@
+projects:
+  - id: broken
+    name: [unclosed
+    providers: {openai: {models: [gpt-4.1-mini]

@@ -1,0 +1,6 @@
+projects:
+  - id: billing-api
+    name: Billing API
+    providers:
+      mistral:
+        models: [mistral-large-latest]

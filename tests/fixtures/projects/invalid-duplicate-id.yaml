@@ -1,0 +1,11 @@
+projects:
+  - id: billing-api
+    name: Billing API
+    providers:
+      openai:
+        models: [gpt-4.1-mini]
+  - id: billing-api
+    name: Billing API v2
+    providers:
+      anthropic:
+        models: [claude-sonnet-4-6]

@@ -1,0 +1,6 @@
+projects:
+  - id: empty-one
+    name: Empty one
+    providers:
+      openai:
+        models: []

@@ -1,0 +1,29 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAI API",
+    "description": "Test fixture for deprecation-watch: tiny excerpt that mimics the official spec structure.",
+    "version": "2.3.0"
+  },
+  "servers": [{"url": "https://api.openai.com/v1"}],
+  "paths": {
+    "/responses": {
+      "post": {"operationId": "createResponse", "summary": "Create a model response"}
+    },
+    "/chat/completions": {
+      "post": {"operationId": "createChatCompletion", "summary": "Create chat completion"}
+    },
+    "/threads/runs": {
+      "post": {
+        "operationId": "createThreadAndRun",
+        "deprecated": true,
+        "summary": "Create a thread and run it in one request.",
+        "description": "Deprecated together with the Assistants API. Shuts down on Aug 26, 2026."
+      }
+    },
+    "/threads/{thread_id}/messages": {
+      "get": {"operationId": "listMessages", "deprecated": true, "summary": "List messages"},
+      "post": {"operationId": "createMessage", "deprecated": true, "summary": "Create a message"}
+    }
+  }
+}

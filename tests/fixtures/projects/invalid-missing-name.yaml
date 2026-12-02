@@ -1,0 +1,5 @@
+projects:
+  - id: docs-assistant
+    providers:
+      openai:
+        models: [gpt-4.1-mini]

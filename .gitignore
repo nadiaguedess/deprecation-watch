@@ -1,0 +1,20 @@
+# environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# your own projects map (commit it only in your fork if you want Actions to use it)
+projects.yaml
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# state/seen.json is NOT ignored on purpose: the workflow commits it.
+state/.seen.*.tmp

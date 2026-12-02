@@ -1,0 +1,6 @@
+windows_days: [30, 7]
+projects:
+  - name: Image Studio
+    providers:
+      xai:
+        models: [grok-3, grok-imagine-image]

@@ -1,0 +1,73 @@
+name: deprecation-watch
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # every day at 11:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print only: no issues, no webhook, no state commit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: deprecation-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Run deprecation-watch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional secrets. Without them the job reads only the public pages.
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set +e
+          CONFIG=projects.yaml
+          [ -f "$CONFIG" ] || CONFIG=projects.example.yaml
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            deprecation-watch check --config "$CONFIG" --dry-run
+          else
+            deprecation-watch check --config "$CONFIG"
+          fi
+          code=$?
+          echo "deprecation-watch exit code: $code"
+          # 0 = quiet, 10 = alerts (already sent to issues) -> success; 20 = sick source -> fail the job
+          if [ "$code" -eq 0 ] || [ "$code" -eq 10 ]; then exit 0; fi
+          exit "$code"
+
+      - name: Commit state/seen.json
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          if [ ! -f state/seen.json ]; then exit 0; fi
+          if git diff --quiet -- state/seen.json && git ls-files --error-unmatch state/seen.json >/dev/null 2>&1; then
+            echo "state unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/seen.json
+          git commit -m "chore(state): update deprecation-watch seen.json"
+          git push

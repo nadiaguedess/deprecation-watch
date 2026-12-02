@@ -1,0 +1,7 @@
+window_days: [60, -7]
+projects:
+  - id: support-bot
+    name: Support bot
+    providers:
+      anthropic:
+        models: [claude-haiku-4-5-20251001]
