@@ -48,6 +48,11 @@ pytest
 The suite is 100% offline (fixtures + `httpx.MockTransport`). Tests that would hit the real internet
 must be marked `@pytest.mark.network`; they are skipped by default.
 
+GitHub Actions runs the same command on every push and pull request, on Python 3.11 and 3.12
+(see [`.github/workflows/tests.yml`](.github/workflows/tests.yml)). The daily monitor job
+([`deprecation-watch.yml`](.github/workflows/deprecation-watch.yml)) is separate: it is not the test
+suite.
+
 ## Style
 
 Deterministic code only. No LLM calls, no official AI SDKs, no HTML scraping libraries. Runtime

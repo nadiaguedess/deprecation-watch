@@ -4,7 +4,7 @@
 
 🇺🇸 [Read in English (README.md)](README.md)
 
-[![Daily check](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/deprecation-watch.yml/badge.svg)](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/deprecation-watch.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab) ![4 providers](https://img.shields.io/badge/providers-4-2ea44f) ![Zero LLM](https://img.shields.io/badge/runtime-zero%20LLM%20%C2%B7%20zero%20tokens-5b5bd6) ![EN + PT-BR](https://img.shields.io/badge/docs-EN%20%2B%20PT--BR-0f766e) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
+[![Daily check](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/deprecation-watch.yml/badge.svg)](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/deprecation-watch.yml) [![Tests](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/tests.yml/badge.svg)](https://github.com/nadiaguedess/deprecation-watch/actions/workflows/tests.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab) ![4 providers](https://img.shields.io/badge/providers-4-2ea44f) ![Zero LLM](https://img.shields.io/badge/runtime-zero%20LLM%20%C2%B7%20zero%20tokens-5b5bd6) ![EN + PT-BR](https://img.shields.io/badge/docs-EN%20%2B%20PT--BR-0f766e) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
 Um **monitor diário e determinístico de deprecations de provedores de LLM.** Ele lê as fontes
 oficiais de deprecation da OpenAI, Anthropic (Claude), Google Gemini e xAI (Grok), cruza com o mapa
@@ -108,6 +108,19 @@ usa o item nunca aparece.
 
 ## Como está organizado
 
+O caminho diário é um pipeline curto: as páginas oficiais são lidas, os achados são cruzados com o seu `projects.yaml`, alertas já vistos são pulados, e uma Issue do GitHub é aberta (um webhook opcional também pode disparar).
+
+```mermaid
+flowchart LR
+  A[Fontes oficiais] --> B[Adapters]
+  B --> C[Findings]
+  D[projects.yaml] --> E[Engine]
+  C --> E
+  F[state/seen.json] --> E
+  E --> G[GitHub Issue]
+  E --> H[Webhook opcional]
+```
+
 ```
 src/deprecation_watch/
   providers/   um adapter por provedor: openai, anthropic, google, xai (+ registro)
@@ -117,6 +130,7 @@ src/deprecation_watch/
 tests/         suíte offline: fixtures + HTTP mockado, sem rede real
 docs/SOURCES.md   URLs oficiais exatas e limitações conhecidas
 .github/workflows/deprecation-watch.yml   o job diário
+.github/workflows/tests.yml               pytest em todo push e PR (Python 3.11 e 3.12)
 projects.example.yaml   copie para projects.yaml
 ```
 
