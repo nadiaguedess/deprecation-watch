@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "notified": {
+    "google|gemini-3.1-flash-lite|2027-05-07|status-deprecated": {
+      "code": "new_deprecation",
+      "as_of": "2026-12-04"
+    },
+    "openai|gpt-4.1-mini|none|status-deprecated": {
+      "code": "new_deprecation",
+      "as_of": "2026-12-04"
+    },
+    "openai|gpt-image-1|2026-10-23|overdue": {
+      "code": "overdue",
+      "as_of": "2026-12-04"
+    }
+  },
+  "items": {
+    "google:gemini-3.1-flash-lite": {
+      "status": "deprecated",
+      "shutdown_date": "2027-05-07",
+      "as_of": "2026-12-04"
+    },
+    "openai:gpt-4.1-mini": {
+      "status": "deprecated",
+      "shutdown_date": null,
+      "as_of": "2026-12-04"
+    },
+    "openai:gpt-image-1": {
+      "status": "shutdown",
+      "shutdown_date": "2026-10-23",
+      "as_of": "2026-12-04"
+    }
+  },
+  "catalogs": {},
+  "issues": {
+    "google:gemini-3.1-flash-lite": 3,
+    "openai:gpt-4.1-mini": 2,
+    "openai:gpt-image-1": 1
+  }
+}
