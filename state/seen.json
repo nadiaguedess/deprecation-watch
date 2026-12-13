@@ -5,6 +5,14 @@
       "code": "new_deprecation",
       "as_of": "2026-12-04"
     },
+    "openai|gpt-4.1-mini|2027-01-14|changed-from-none": {
+      "code": "shutdown_date_changed",
+      "as_of": "2026-12-13"
+    },
+    "openai|gpt-4.1-mini|2027-01-14|window-60": {
+      "code": "shutdown_date_changed",
+      "as_of": "2026-12-13"
+    },
     "openai|gpt-4.1-mini|none|status-deprecated": {
       "code": "new_deprecation",
       "as_of": "2026-12-04"
@@ -22,8 +30,8 @@
     },
     "openai:gpt-4.1-mini": {
       "status": "deprecated",
-      "shutdown_date": null,
-      "as_of": "2026-12-04"
+      "shutdown_date": "2027-01-14",
+      "as_of": "2026-12-13"
     },
     "openai:gpt-image-1": {
       "status": "shutdown",
